@@ -322,7 +322,7 @@ input[type=range]::-moz-range-thumb {
 
 /* ---------- dialog ---------- */
 dialog {
-  width: min(520px, calc(100vw - 32px));
+  width: min(580px, calc(100vw - 32px));
   padding: 0;
   background: var(--panel);
   color: var(--ink);
@@ -331,7 +331,10 @@ dialog {
 dialog::backdrop { background: rgba(0, 0, 0, .78); }
 dialog .bar { align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--line); }
 dialog .in { padding: 32px 28px 28px; }
-#dedication { margin-bottom: 32px; font-size: 16px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+#dedication { font-size: 15px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: break-word; }
+#whisper { width: max-content; max-width: 100%; margin-bottom: 24px; padding: 4px 0 8px; font-size: 15px; line-height: 1.7; opacity: .2; transition: opacity .8s; }
+#whisper:hover, #whisper.lit { opacity: 1; }
+#whisper::selection { background: var(--ink); }
 
 /* ---------- small screens ---------- */
 @media (max-width: 860px) {
@@ -452,6 +455,7 @@ dialog .in { padding: 32px 28px 28px; }
   <div class="bar"><h2 class="title" id="aboutH">SYS.OFFLOAD // CREDITS</h2><span class="led on"></span></div>
   <div class="in">
     <p id="dedication"></p>
+    <p id="whisper"></p>
     <button class="key" id="aboutClose">[ CLOSE ]</button>
   </div>
 </dialog>
@@ -463,7 +467,19 @@ dialog .in { padding: 32px 28px 28px; }
    EDIT ME: shown when /credits or /about is typed into the command bar.
    Line breaks are kept. Avoid backticks and ${ } inside the text.
    ==================================================================== */
-const DEDICATION = `[CUSTOMIZE DEDICATION MESSAGE HERE]`;
+const DEDICATION = `You carry a lot, and most of it quietly.
+
+I can't take it off your plate, but I could build
+somewhere for you to put it down.
+
+You don't have to explain a bad day to me.
+You don't have to finish everything in here, either.
+
+I love you at 5%, too.
+
+Thank you for always and ever.`;
+// Last line, almost invisible until hovered, tapped or selected.
+const WHISPER = `You, I love.`;
 
 /* ---------- definitions ---------- */
 
@@ -726,6 +742,7 @@ dump.addEventListener('keydown', e => {
     dump.value = '';
     fit();
     $('about').showModal();
+    $('about').scrollTop = 0; // focusing the button scrolls small screens to the end
     return sfx.chime();
   }
   const item = toItem(dump.value);
@@ -739,9 +756,11 @@ dump.addEventListener('keydown', e => {
 });
 
 $('dedication').textContent = DEDICATION;
+$('whisper').textContent = WHISPER;
+$('whisper').onclick = () => $('whisper').classList.add('lit');
 $('aboutClose').onclick = () => $('about').close();
 $('about').addEventListener('click', e => { if (e.target === $('about')) $('about').close(); });
-$('about').addEventListener('close', refocus);
+$('about').addEventListener('close', () => { $('whisper').classList.remove('lit'); refocus(); });
 
 /* ---------- next tick ---------- */
 
