@@ -16,9 +16,9 @@ Vanilla HTML, CSS and JS. No dependencies, no build step, no network calls. Work
 | `Cmd/Ctrl + Enter` | Pull next tick |
 | `Esc` | Close the buffer drawer |
 
-**Next tick** shows one item, oldest first. `DONE` finishes it, `SNOOZE` sends it to the back of the queue, `DROP` deletes it. Done and dropped items can be undone for 7 seconds.
+**Next tick** shows one item, oldest first. `DONE` finishes it, `SNOOZE` sends it to the back of the queue, `DROP` deletes it. All three can be undone for 7 seconds, and finished items can be reopened from the buffer under `DONE`.
 
-**Telemetry** is three sliders (RAM, CPU, PWR) and six switches. `LOG SNAPSHOT` adds a point to the graph, which shows the last seven. `COPY ASCII CARD` puts this on the clipboard:
+**Telemetry** is three sliders (RAM, CPU, PWR) and six switches. `LOG SNAPSHOT` adds a point to the graph, which shows the last seven. Pick a day under the graph to read that snapshot. `COPY ASCII CARD` puts this on the clipboard:
 
 ```
 +------------------------------------------------+
@@ -62,11 +62,19 @@ It goes live at `https://<user>.github.io/<repo>/` after a minute or so. All pat
 - **iPhone or iPad:** Share > Add to Home Screen.
 - **Android:** browser menu > Install app or Add to Home screen.
 
-After a deploy, the first launch still shows the old version while the new one downloads. The launch after that is current.
+After a deploy, the next launch shows the new version. Offline or on a very slow connection it opens the saved one.
 
 ## Data
 
-Everything is in `localStorage`, in this browser, on this device. Nothing syncs, and clearing site data erases it, so use `EXPORT JSON` now and then. Safari can also clear storage for sites you haven't opened in a while, so install it on iOS.
+Everything is in `localStorage`, in this browser, on this device. Nothing syncs, and clearing site data erases it, so use `EXPORT JSON` now and then. After two weeks without one, the Dump screen quietly suggests it. `LATER` puts that off for two more. Safari can also clear storage for sites you haven't opened in a while, so install it on iOS.
+
+Three small safety nets sit beside the main record, under their own keys:
+
+- `sys.offload.v1.daily`: a copy from about a day ago. It loads by itself if the main record is ever damaged (the damaged text is kept in `.corrupt`), and can bring back removed items.
+- `sys.offload.v1.draft`: whatever is typed but not offloaded yet.
+- `sys.offload.v1.safety`: when you last exported.
+
+They live in the same browser storage, so they don't replace an export.
 
 `IMPORT JSON` merges and never overwrites existing records. It also takes hand-written files. This is valid:
 

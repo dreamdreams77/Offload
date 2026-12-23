@@ -7,21 +7,21 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0D1217",
-  "theme_color": "#0D1217",
+  "background_color": "#0A0A0C",
+  "theme_color": "#0A0A0C",
   "categories": [
     "productivity",
     "utilities"
   ],
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230D1217'/%3E%3Crect x='96' y='96' width='320' height='320' fill='%23161C23' stroke='%2355575F' stroke-width='8'/%3E%3Cpath d='M160 184l72 72-72 72M264 328h88' fill='none' stroke='%23E4E4E7' stroke-width='32'/%3E%3Ccircle cx='344' cy='168' r='24' fill='%234FCB8A'/%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230A0A0C'/%3E%3Crect x='96' y='96' width='320' height='320' fill='%23141519' stroke='%2355575F' stroke-width='8'/%3E%3Cpath d='M160 184l72 72-72 72M264 328h88' fill='none' stroke='%23E4E4E7' stroke-width='32'/%3E%3Ccircle cx='344' cy='168' r='24' fill='%23FF5500'/%3E%3C/svg%3E",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230D1217'/%3E%3Crect x='96' y='96' width='320' height='320' fill='%23161C23' stroke='%2355575F' stroke-width='8'/%3E%3Cpath d='M160 184l72 72-72 72M264 328h88' fill='none' stroke='%23E4E4E7' stroke-width='32'/%3E%3Ccircle cx='344' cy='168' r='24' fill='%234FCB8A'/%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230A0A0C'/%3E%3Crect x='96' y='96' width='320' height='320' fill='%23141519' stroke='%2355575F' stroke-width='8'/%3E%3Cpath d='M160 184l72 72-72 72M264 328h88' fill='none' stroke='%23E4E4E7' stroke-width='32'/%3E%3Ccircle cx='344' cy='168' r='24' fill='%23FF5500'/%3E%3C/svg%3E",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="slate">
+<html lang="en" data-theme="orange">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SYS.OFFLOAD</title>
 <meta name="description" content="Ambient brain dump and non-verbal bandwidth monitor. Local-only.">
-<meta name="theme-color" content="#0D1217">
+<meta name="theme-color" content="#0A0A0C">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="OFFLOAD">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230D1217'/%3E%3Crect x='96' y='96' width='320' height='320' fill='%23161C23' stroke='%2355575F' stroke-width='8'/%3E%3Cpath d='M160 184l72 72-72 72' fill='none' stroke='%23E4E4E7' stroke-width='32'/%3E%3Cpath d='M264 328h88' stroke='%23E4E4E7' stroke-width='32'/%3E%3Ccircle cx='344' cy='168' r='24' fill='%234FCB8A'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230A0A0C'/%3E%3Crect x='96' y='96' width='320' height='320' fill='%23141519' stroke='%2355575F' stroke-width='8'/%3E%3Cpath d='M160 184l72 72-72 72' fill='none' stroke='%23E4E4E7' stroke-width='32'/%3E%3Cpath d='M264 328h88' stroke='%23E4E4E7' stroke-width='32'/%3E%3Ccircle cx='344' cy='168' r='24' fill='%23FF5500'/%3E%3C/svg%3E">
 <script>
 // Apply the saved theme before first paint.
 try {
@@ -24,13 +24,13 @@ try {
 <style>
 /* ---------- themes ---------- */
 /* led = active and good, hot = strained. */
-:root, [data-theme=slate] {
-  --bg: #0D1217; --panel: #161C23; --well: #0F1419; --key: #262E37; --key2: #1D242C; --line: #29313B; --edge: #434E5A;
-  --ink: #E3E8ED; --dim: #929DAA; --off: #27303A; --led: #4FCB8A; --hot: #E3AA3C;
-}
-[data-theme=orange] {
+:root, [data-theme=orange] {
   --bg: #0A0A0C; --panel: #141519; --well: #0C0C0F; --key: #22242A; --key2: #1A1B20; --line: #2B2D34; --edge: #55575F;
   --ink: #E4E4E7; --dim: #92939C; --off: #25272D; --led: #FF5500; --hot: #FF5500;
+}
+[data-theme=slate] {
+  --bg: #0D1217; --panel: #161C23; --well: #0F1419; --key: #262E37; --key2: #1D242C; --line: #29313B; --edge: #434E5A;
+  --ink: #E3E8ED; --dim: #929DAA; --off: #27303A; --led: #4FCB8A; --hot: #E3AA3C;
 }
 [data-theme=amber] {
   --bg: #080705; --panel: #120E08; --well: #0A0805; --key: #211A0E; --key2: #19140B; --line: #33290F; --edge: #6B5520;
@@ -53,7 +53,7 @@ try {
 html { background: var(--bg); color-scheme: dark; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--bg) radial-gradient(900px 420px at 50% -180px, color-mix(in srgb, var(--led) 13%, var(--bg)), var(--bg)) no-repeat;
   color: var(--ink);
   font: 14px/1.5 var(--mono);
   -webkit-tap-highlight-color: transparent;
@@ -66,7 +66,7 @@ a { color: var(--led); text-underline-offset: 3px; }
 ::placeholder { color: var(--dim); opacity: 1; }
 :focus-visible { outline: 2px solid var(--led); outline-offset: 2px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.label { font: 500 12px/1.4 var(--sans); color: var(--dim); }
+.label { font: 500 12.5px/1.4 var(--sans); color: var(--dim); }
 .title { font: 600 14px/1.4 var(--mono); color: var(--ink); }
 .scan body::after {
   content: "";
@@ -91,12 +91,14 @@ a { color: var(--led); text-underline-offset: 3px; }
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 7%, transparent);
+  transition: border-color .15s, filter .15s, transform .08s;
 }
 .key:active { transform: translateY(1px); background: var(--key2); }
-.key.go { border-color: var(--led); background: linear-gradient(color-mix(in srgb, var(--led) 24%, var(--key2)), color-mix(in srgb, var(--led) 13%, var(--key2))); }
+.key.go { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 12%, transparent), 0 6px 26px -12px var(--led); border-color: var(--led); background: linear-gradient(color-mix(in srgb, var(--led) 24%, var(--key2)), color-mix(in srgb, var(--led) 13%, var(--key2))); }
 .key.go:active { background: color-mix(in srgb, var(--led) 13%, var(--key2)); }
 .led { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--off); border: 1px solid var(--edge); }
-[aria-checked=true] > .led, .led.on { background: var(--led); border-color: var(--led); }
+[aria-checked=true] > .led, .led.on { background: var(--led); border-color: var(--led); box-shadow: 0 0 8px color-mix(in srgb, var(--led) 60%, transparent); }
 .sw {
   display: inline-flex;
   align-items: center;
@@ -116,10 +118,13 @@ a { color: var(--led); text-underline-offset: 3px; }
   .key.go:hover { border-color: var(--led); filter: brightness(1.12); }
   .sw:hover, .text:hover { color: var(--ink); }
 }
-.msg { font-size: 12px; color: var(--led); }
+.msg { font-size: 13px; color: var(--led); }
 .msg:not(:empty) { animation: fade .18s ease-out; }
-.msg .text { min-height: 0; margin-left: 12px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.msg .text { min-height: 32px; margin: -8px 0 -8px 4px; padding: 0 8px; font-size: 13px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 @keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes stored { 30% { border-color: var(--led); box-shadow: 0 0 0 3px color-mix(in srgb, var(--led) 28%, transparent); } }
+@media (pointer: coarse) { .msg .text { min-height: 44px; margin-block: -14px; } }
 
 /* ---------- layout ---------- */
 main {
@@ -129,7 +134,7 @@ main {
            calc(32px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
 }
 header { display: flex; align-items: center; gap: 4px 20px; min-height: 60px; margin-bottom: 8px; }
-header h1 { font: 700 18px/1.2 var(--mono); }
+header h1 { font: 700 18px/1.2 var(--mono); letter-spacing: .04em; }
 #sub { display: none; }
 #offline {
   display: flex;
@@ -146,18 +151,23 @@ header .switches { display: flex; gap: 28px; margin-left: auto; }
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto auto auto;
-  grid-template-areas: "cmd cmd" "tick deck" "zone deck" "trend deck" "buf buf";
+  grid-template-rows: auto;
+  grid-template-areas: "cmd cmd" "tick deck" "zone trend" "buf buf";
   gap: 14px;
 }
-.panel { min-width: 0; padding: var(--pad); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.panel { min-width: 0; padding: var(--pad); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 5%, transparent), 0 18px 36px -28px #000; }
 .bar { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-nav, #more { display: none; }
+nav, #more, #peek { display: none; }
+#notice { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-bottom: 14px; padding: 6px 16px; border-left: 2px solid var(--led); background: color-mix(in srgb, var(--led) 7%, var(--well)); font: 14px/1.45 var(--sans); animation: fade .25s; }
+#notice p { flex: 1 1 260px; padding: 6px 0; }
+#notice .text { color: var(--ink); font-size: 13px; }
 
 /* ---------- dump ---------- */
 .cmd { grid-area: cmd; padding: 16px; padding-bottom: 6px; }
 .prompt { display: flex; gap: 14px; padding: 16px 18px; background: var(--well); border: 1px solid var(--edge); border-radius: 8px; cursor: text; }
-.prompt:focus-within { border-color: var(--led); }
+.prompt { transition: border-color .15s, box-shadow .15s; }
+.prompt:focus-within { border-color: var(--led); box-shadow: 0 0 30px -14px var(--led); }
+.prompt.stored { animation: stored .5s ease-out; }
 .prompt label { font-size: 20px; line-height: 32px; color: var(--led); }
 .prompt textarea {
   flex: 1;
@@ -193,7 +203,10 @@ kbd.hit { background: var(--led); border-color: var(--led); color: var(--bg); }
 /* ---------- next tick ---------- */
 .tick { grid-area: tick; display: flex; flex-direction: column; min-height: 300px; }
 #idle, #card { flex: 1; display: flex; flex-direction: column; margin-top: 16px; }
-#idle { justify-content: center; }
+#idle { justify-content: center; gap: 14px; }
+.rise { animation: rise .24s ease-out; }
+#idleMsg { color: var(--dim); font: 15px/1.5 var(--sans); text-align: center; }
+#tickText:focus { outline: 0; }
 #pull { width: 100%; min-height: 64px; font-size: 15px; }
 #tickText {
   flex: 1;
@@ -204,7 +217,7 @@ kbd.hit { background: var(--led); border-color: var(--led); color: var(--bg); }
   background: var(--well);
   border: 1px solid var(--line);
   border-radius: 8px;
-  font-size: 19px;
+  font-size: 20px;
   line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -270,8 +283,12 @@ input[type=range]::-moz-range-thumb { box-sizing: border-box; width: 16px; heigh
 .lane .wire { stroke: var(--led); stroke-width: 2; stroke-linejoin: round; }
 .lane .dot { stroke: var(--led); stroke-width: 7; stroke-linecap: round; }
 .lane .dot.hot { stroke: var(--hot); }
-.axis { margin: 10px 56px 0 46px; }
-.axis span { white-space: nowrap; }
+.lane .slot.at { stroke: var(--edge); stroke-width: 2; }
+#days { position: relative; height: 44px; margin: 2px 56px 0 46px; }
+#days button { position: absolute; top: 0; width: 16.66%; height: 44px; padding: 0; transform: translateX(-50%); background: none; border: 0; color: var(--dim); font: 500 13px/1 var(--mono); }
+#days [aria-pressed=true] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--led); }
+#reading { min-height: 40px; margin-top: 8px; font: 13px/1.55 var(--sans); color: var(--dim); }
+#reading b { color: var(--ink); font-weight: 500; }
 
 /* ---------- data ---------- */
 .buf { grid-area: buf; }
@@ -281,9 +298,18 @@ input[type=range]::-moz-range-thumb { box-sizing: border-box; width: 16px; heigh
 #raw { padding-top: 16px; }
 #search { width: 100%; min-height: 48px; padding: 8px 14px; background: var(--well); border: 1px solid var(--edge); border-radius: 8px; font-size: 16px; }
 #rows { list-style: none; margin: 8px 0; padding: 0; max-height: 60vh; overflow-y: auto; }
-#rows li { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--line); }
-#rows .tag { flex: 0 0 34px; color: var(--dim); font-size: 12px; }
-#rows .txt { flex: 1; min-width: 0; padding: 10px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+#rows li { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--line); }
+#rows .body { flex: 1; min-width: 0; padding: 12px 8px 12px 0; }
+#rows .txt { font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#rows .meta { display: block; margin-top: 3px; }
+#rows .meta.held { color: var(--led); }
+#rows .text { min-width: 48px; padding: 4px 8px; font-size: 13px; }
+#rows mark { background: color-mix(in srgb, var(--led) 34%, transparent); color: inherit; border-radius: 2px; }
+.views { display: flex; align-items: center; gap: 22px; margin-top: 6px; }
+.views .text { font-size: 13px; }
+.views [aria-pressed=true] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--led); }
+#found { margin-left: auto; }
+#safe { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 10px; }
 #none { padding: 14px 0; color: var(--dim); }
 #toast {
   position: fixed;
@@ -311,7 +337,8 @@ dialog .in { padding: 28px 24px 24px; }
 #whisper::selection { background: var(--ink); }
 
 /* ---------- fidget ---------- */
-.zone { grid-area: zone; }
+.zone { grid-area: zone; display: flex; flex-direction: column; }
+#toyBtns { flex: 1; }
 #toyBtns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0 20px; }
 #toyBtns .key { padding: 8px 4px; }
 #zone { margin-top: 12px; }
@@ -376,32 +403,40 @@ dialog .in { padding: 28px 24px 24px; }
   header { flex-wrap: wrap; justify-content: space-between; padding: 0 4px; }
   #sub { display: block; font: 12px/1.4 var(--mono); color: var(--dim); }
   .grid { display: flex; flex-direction: column; }
+  /* No boxes inside boxes on a small screen: one surface, thin rules between sections. */
+  .grid .panel { padding: 0 4px; background: none; border: 0; border-radius: 0; box-shadow: none; }
+  .grid :is(.trend, .buf) { padding-top: 18px; border-top: 1px solid var(--line); }
+  #peek { display: block; margin-left: auto; }
+  .under { flex-wrap: wrap; gap: 0; margin-top: 10px; }
+  #ack { flex: 0 0 100%; min-height: 20px; }
   [data-tab=dump] :is(.tick, .zone, .deck, #more, .trend, .buf, .switches),
   [data-tab=next] :is(.cmd, .zone, .deck, #more, .trend, .buf, .switches),
   [data-tab=zone] :is(.cmd, .tick, .deck, #more, .trend, .buf, .switches),
   [data-tab=status] :is(.cmd, .tick, .zone),
-  #more[aria-expanded=false] ~ * { display: none; }
+  #more[aria-expanded=false] ~ *,
+  body:not([data-tab=dump]) #notice { display: none; }
   .switches { display: flex; gap: 12px; justify-content: space-between; padding: 0 4px; }
 
+  .zone .title { margin-top: 6px; }
   #toyBtns .key { min-height: 104px; border-radius: 12px; }
   #zone .key { min-height: 72px; border-radius: 12px; }
 
   /* Status: the sliders and switches first, the rest waits under MORE. */
   .deck .title, .ends { display: none; }
+  .deck .gauge:first-child { margin-top: 4px; }
   .gauge + .gauge { margin-top: 10px; }
   .dips { gap: 8px; margin: 14px 0 12px; }
   #deckMsg { margin-top: 8px; min-height: 0; }
   #more { display: flex; width: 100%; background: none; border-color: transparent; color: var(--dim); }
 
   #fidget { width: 100vw; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
-  .cmd { padding: 12px 12px 4px; }
   .keys { display: none; }
   .prompt { padding: 14px; gap: 10px; }
   .prompt label, .prompt textarea { font-size: 17px; line-height: 27px; }
-  .prompt textarea { min-height: 162px; }
+  .prompt textarea { min-height: 189px; }
   #offload { display: flex; width: 100%; min-height: 56px; margin-top: 12px; font-size: 15px; }
 
-  .tick { min-height: min(520px, calc(100dvh - var(--nav) - 110px)); }
+  .tick { min-height: min(560px, calc(100dvh - var(--nav) - 110px)); }
   .tick .title { display: none; }
   .tick .bar { justify-content: flex-end; }
   #idle, #card { margin-top: 8px; }
@@ -447,6 +482,11 @@ dialog .in { padding: 28px 24px 24px; }
   /* A quiet reminder that one item is still in focus. No counts. */
   nav .held::after { content: ""; position: absolute; top: 9px; left: calc(50% + 15px); width: 7px; height: 7px; border-radius: 50%; background: var(--led); }
 }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+/* High-contrast modes strip backgrounds, and these say everything with one. */
+@media (forced-colors: active) { .led, input[type=range], #knob, #wrap button, .lane svg { forced-color-adjust: none; } }
 @media (max-width: 480px) { .pair:not(#zone) { grid-template-columns: 1fr; } }
 @media (max-width: 380px) {
   .dip { padding: 6px 10px; font-size: 11px; }
@@ -469,6 +509,8 @@ dialog .in { padding: 28px 24px 24px; }
     </div>
   </header>
 
+  <div id="notice" role="status" hidden></div>
+
   <div class="grid">
     <section class="panel cmd" aria-label="Brain dump">
       <div class="prompt">
@@ -479,6 +521,7 @@ dialog .in { padding: 28px 24px 24px; }
       <button class="key go" id="offload">[ OFFLOAD ]</button>
       <div class="under">
         <span class="msg" id="ack" role="status"></span>
+        <button class="text" id="peek">[ SEE BUFFER ]</button>
         <div class="keys label" aria-hidden="true">
           <span><kbd id="kK">Ctrl K</kbd>focus</span>
           <span><kbd id="kE">↵</kbd>offload</span>
@@ -490,9 +533,9 @@ dialog .in { padding: 28px 24px 24px; }
 
     <section class="panel tick" aria-labelledby="tickH">
       <div class="bar"><h2 class="title" id="tickH">Next tick</h2><span class="label" id="tickMeta"></span></div>
-      <div id="idle"><button class="key go" id="pull">[ PULL NEXT TICK ]</button></div>
+      <div id="idle"><p id="idleMsg"></p><button class="key go" id="pull">[ PULL NEXT TICK ]</button></div>
       <div id="card" hidden>
-        <div id="tickText" aria-live="polite"></div>
+        <div id="tickText" aria-live="polite" tabindex="-1"></div>
         <div class="acts">
           <button class="key" data-act="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>DONE</button>
           <button class="key" data-act="snooze"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>SNOOZE</button>
@@ -525,7 +568,8 @@ dialog .in { padding: 28px 24px 24px; }
     <section class="panel trend" aria-labelledby="trendH">
       <div class="bar"><h2 class="title" id="trendH">Last 7 snapshots</h2><span class="label" id="lastSnap"></span></div>
       <div id="lanes"></div>
-      <div class="bar axis label"><span id="from"></span><span id="to"></span></div>
+      <div id="days" role="group" aria-label="Choose a snapshot to read"></div>
+      <p id="reading" aria-live="polite"></p>
     </section>
 
     <section class="panel buf" aria-label="Buffer">
@@ -535,9 +579,15 @@ dialog .in { padding: 28px 24px 24px; }
         <button class="key" id="import">[ IMPORT JSON ]</button>
         <input type="file" id="file" accept="application/json,.json" hidden>
       </div>
+      <div class="label" id="safe"><span id="backed"></span><button class="text" id="restore" hidden></button></div>
       <div id="raw" hidden>
         <input id="search" type="search" placeholder="grep buffer" aria-label="Search buffer" autocomplete="off" autocapitalize="off" spellcheck="false">
-        <ul id="rows"></ul>
+        <div class="views" role="group" aria-label="Show">
+          <button class="text" data-view="open" aria-pressed="true">WAITING</button>
+          <button class="text" data-view="done" aria-pressed="false">DONE</button>
+          <span class="label" id="found" role="status"></span>
+        </div>
+        <ul id="rows" aria-label="Buffer items"></ul>
         <p id="none" hidden></p>
         <div class="tools">
           <button class="text" id="copyMd">[ COPY MARKDOWN ]</button>
@@ -570,7 +620,7 @@ dialog .in { padding: 28px 24px 24px; }
   <div class="bar"><h2 class="title" id="fidgetH">Fidget</h2><button class="text" id="fidgetClose">[ CLOSE ]</button></div>
   <div id="toys" tabindex="-1">
     <div class="toy"><button id="cap" aria-label="Clicky key"><span class="base"><span class="side"><span class="top">&#8629;</span></span></span></button></div>
-    <div class="toy"><div id="dial" role="slider" tabindex="0" aria-label="Dial" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0"><div class="marks"></div><div id="knob"></div></div></div>
+    <div class="toy"><div id="dial" role="slider" tabindex="0" aria-label="Dial, turns freely" aria-valuemin="0" aria-valuemax="345" aria-valuenow="0" aria-valuetext="Straight up, 0 degrees"><div class="marks"></div><div id="knob"></div></div></div>
     <div class="toy"><div id="wrap" role="group" aria-label="Bubble wrap"></div></div>
   </div>
   <div id="toyTabs"><button>Key</button><button>Dial</button><button>Bubbles</button></div>
@@ -604,7 +654,7 @@ const PREFS = 'sys.offload.prefs';
 const coarse = matchMedia('(pointer: coarse)').matches;
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
-const THEMES = { slate: 'SLATE GREEN', orange: 'OBSIDIAN ORANGE', amber: 'CRT AMBER', green: 'TERMINAL GREEN' };
+const THEMES = { orange: 'OBSIDIAN ORANGE', slate: 'SLATE GREEN', amber: 'CRT AMBER', green: 'TERMINAL GREEN' };
 
 // Right is always the strained end. PWR runs 100 -> 5, so its input is mirrored
 // and the lit segments read as charge remaining.
@@ -617,7 +667,7 @@ const GAUGES = [
     words: ['CHARGED', 'STABLE', 'DRAINING', 'LOW POWER', 'CRITICAL'] }
 ];
 const FLAGS = ['NEED SILENCE', 'CONTEXT-SWITCHED', 'LOW BANDWIDTH', 'DEEP FLOW', 'NEED BACKUP', 'ZONING OUT'];
-// Shown under the switches while ZONING OUT is on.
+// Always on the Zone screen.
 const ZONE_LINKS = [['YOUTUBE', 'https://www.youtube.com/@recipetineats'], ['REDDIT', 'https://www.reddit.com/']];
 
 const strain = (g, v) => (g.invert ? 100 - v : v);
@@ -677,24 +727,49 @@ function normalize(raw) {
 
 let S = normalize(null);
 
+// Safety net, kept apart from the main record so its format never changes:
+//   .daily   what was here at the last write that came a day after the previous copy
+//   .safety  when the last export happened, when to ask again, whether data went missing
+//   .draft   the unsent text in the command bar
+const DAY = 864e5;
+let damaged = false;
+const read = k => { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch { return null; } };
+const write = (k, v) => { try { localStorage.setItem(KEY + k, JSON.stringify(v)); return true; } catch { return false; } };
+const safety = () => read('.safety') || {};
+function dailyCopy() { const c = read('.daily'); return c && c.data && Array.isArray(c.data.items) && isoOr(c.at, null) ? c : null; }
+function keepDaily(s) {
+  if (damaged || safety().missing || !(s.items.length || s.snapshots.length)) return;
+  const c = dailyCopy();
+  if (!c || Date.now() - Date.parse(c.at) > DAY) write('.daily', { at: now(), data: s });
+}
+
 function load() {
   let raw;
   try { raw = localStorage.getItem(KEY); } catch { return structuredClone(S); }
   if (!raw) return normalize(null);
   try { return normalize(JSON.parse(raw)); }
   catch {
-    // Unreadable data is set aside, not destroyed.
+    // Unreadable data is set aside, not destroyed, and the daily copy steps in.
     try { localStorage.setItem(KEY + '.corrupt', raw); } catch {}
-    return normalize(null);
+    damaged = true;
+    const copy = dailyCopy();
+    return normalize(copy && copy.data);
   }
 }
 
 // Re-reads before every write, so two open windows do not clobber each other.
 function commit(change) {
   const next = load();
+  keepDaily(next);
   change(next);
-  try { localStorage.setItem(KEY, JSON.stringify(next)); }
-  catch { return false; }
+  if (!write('', next)) {
+    // Out of room: the live record matters more than its copy.
+    const copy = dailyCopy();
+    if (!copy) return false;
+    try { localStorage.removeItem(KEY + '.daily'); } catch {}
+    if (!write('', next)) { write('.daily', copy); return false; }
+  }
+  damaged = false;
   S = next;
   render();
   return true;
@@ -705,7 +780,7 @@ const currentItem = () => S.items.find(i => i.id === S.current && i.status === '
 
 /* ---------- preferences ---------- */
 
-const P = { theme: 'slate', sfx: true, scan: false };
+const P = { theme: 'orange', sfx: true, scan: false };
 function loadPrefs() {
   try {
     const p = JSON.parse(localStorage.getItem(PREFS)) || {};
@@ -793,7 +868,7 @@ const sfx = {
 /* ---------- helpers ---------- */
 
 const timers = new Map();
-function flash(el, msg, { undo = null, ms = 2200 } = {}) {
+function flash(el, msg, { undo = null, label = 'undo', after = '[RESTORED]', ms = 2200 } = {}) {
   clearTimeout(timers.get(el));
   el.textContent = '';
   void el.offsetWidth; // restart the flash when the same message repeats
@@ -801,17 +876,27 @@ function flash(el, msg, { undo = null, ms = 2200 } = {}) {
   if (undo) {
     const b = document.createElement('button');
     b.className = 'text';
-    b.textContent = 'undo';
-    b.onclick = () => { if (undo()) flash(el, '[RESTORED]'); else writeFailed(el); refocus(); };
+    b.textContent = label;
+    b.onclick = () => { const ok = undo(); if (!ok) writeFailed(el); else flash(el, after); refocus(el); };
     el.append(b);
     ms = 7000;
   }
-  timers.set(el, setTimeout(() => { el.textContent = ''; }, ms));
+  const clear = () => {
+    // Never pull a button out from under someone reaching for it.
+    if (undo && (el.contains(document.activeElement) || (!coarse && el.matches(':hover')))) return timers.set(el, setTimeout(clear, 1000));
+    el.textContent = '';
+  };
+  timers.set(el, setTimeout(clear, ms));
 }
 const writeFailed = el => flash(el, '[WRITE FAILED // STORAGE FULL OR BLOCKED]', { ms: 8000 });
 
-// On touch devices this would pop the keyboard open, so leave focus alone there.
-function refocus() { if (!coarse) dump.focus({ preventScroll: true }); }
+// On touch devices focusing the box would pop the keyboard open. After an
+// undo in Next Tick, focus moves to the card so screen readers keep their place.
+function refocus(near) {
+  if (!coarse) return dump.focus({ preventScroll: true });
+  if (near === $('tickMsg')) tickSpot().focus({ preventScroll: true });
+}
+const tickSpot = () => (currentItem() ? $('tickText') : $('pull'));
 
 function age(iso) {
   const m = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 60000));
@@ -858,7 +943,12 @@ async function copy(text) {
 
 const dump = $('dump');
 function fit() { dump.style.height = 'auto'; dump.style.height = dump.scrollHeight + 'px'; }
-dump.addEventListener('input', fit);
+function setDump(text) { dump.value = text; fit(); saveDraft(); }
+function saveDraft() {
+  if (dump.value) write('.draft', dump.value);
+  else try { localStorage.removeItem(KEY + '.draft'); } catch {}
+}
+dump.addEventListener('input', () => { fit(); saveDraft(); });
 document.querySelector('.prompt').addEventListener('click', () => dump.focus());
 
 dump.addEventListener('keydown', e => {
@@ -872,8 +962,7 @@ $('offload').addEventListener('mousedown', e => e.preventDefault());
 
 function offload() {
   if (/^\/(credits|about)$/i.test(dump.value.trim())) {
-    dump.value = '';
-    fit();
+    setDump('');
     $('about').showModal();
     $('about').scrollTop = 0; // focusing the button scrolls small screens to the end
     return sfx.chime();
@@ -882,9 +971,18 @@ function offload() {
   if (!item) return;
   // Text only leaves the screen once it is safely stored.
   if (!commit(s => s.items.push(item))) return writeFailed($('ack'));
-  dump.value = '';
-  fit();
-  flash($('ack'), '[OFFLOADED // BUFFER +1]');
+  setDump('');
+  flash($('ack'), '[OFFLOADED // BUFFER +1]', { label: 'edit', after: '', undo: () => {
+    // Back into the box, ahead of anything typed since.
+    if (!commit(s => { s.items = s.items.filter(i => i.id !== item.id); })) return false;
+    setDump(item.text + (dump.value ? '\n' + dump.value : ''));
+    dump.focus();
+    return true;
+  } });
+  const box = document.querySelector('.prompt');
+  box.classList.remove('stored');
+  void box.offsetWidth;
+  box.classList.add('stored');
   sfx.thud();
 }
 
@@ -905,16 +1003,18 @@ function pull() {
   if (!commit(s => { s.current = next.id; })) return writeFailed($('tickMsg'));
   sfx.click();
 }
-$('pull').onclick = () => { pull(); refocus(); };
+$('pull').onclick = () => { pull(); if (coarse) tickSpot().focus({ preventScroll: true }); else refocus(); };
 
 function resolve(id, act, el) {
-  let before, index;
+  let before, index, focused;
   const ok = commit(s => {
     index = s.items.findIndex(i => i.id === id);
     if (index < 0) return;
     before = { ...s.items[index] };
-    if (s.current === id) s.current = null;
-    if (act === 'done') Object.assign(s.items[index], { status: 'done', doneAt: now() });
+    focused = s.current === id;
+    if (focused) s.current = null;
+    if (act === 'reopen') Object.assign(s.items[index], { status: 'open', doneAt: null });
+    else if (act === 'done') Object.assign(s.items[index], { status: 'done', doneAt: now() });
     else {
       const [item] = s.items.splice(index, 1);
       if (act === 'snooze') s.items.push(item);
@@ -925,13 +1025,15 @@ function resolve(id, act, el) {
   const undo = () => commit(s => {
     s.items = s.items.filter(i => i.id !== id);
     s.items.splice(index, 0, before);
+    // Undo from Next Tick brings the card itself back, unless another one is up.
+    if (focused && !s.items.some(i => i.id === s.current && i.status === 'open')) s.current = id;
   });
-  flash(el, { done: '[DONE // MEMORY FREED]', snooze: '[SNOOZED // END OF QUEUE]', drop: '[DROPPED]' }[act], act === 'snooze' ? {} : { undo });
+  flash(el, { done: '[DONE // MEMORY FREED]', snooze: '[SNOOZED // END OF QUEUE]', drop: '[DROPPED]', reopen: '[BACK IN THE BUFFER]' }[act], { undo });
   act === 'done' ? sfx.chime() : sfx.click();
 }
 $('card').addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
-  if (b && S.current) { resolve(S.current, b.dataset.act, $('tickMsg')); refocus(); }
+  if (b && S.current) { resolve(S.current, b.dataset.act, $('tickMsg')); if (coarse) tickSpot().focus({ preventScroll: true }); else refocus(); }
 });
 
 /* ---------- phone tabs ---------- */
@@ -1003,12 +1105,12 @@ function dock() {
 }
 phone.addEventListener('change', dock);
 dock();
-$('more').onclick = () => {
-  const open = $('more').getAttribute('aria-expanded') !== 'true';
+function setMore(open) {
   $('more').setAttribute('aria-expanded', open);
   $('more').textContent = open ? '[ LESS ]' : '[ MORE ]';
-  sfx.click();
-};
+}
+$('more').onclick = () => { setMore($('more').getAttribute('aria-expanded') !== 'true'); sfx.click(); };
+$('peek').onclick = () => { goTab('status'); setMore(true); toggleRaw(true); $('rawBtn').scrollIntoView(); sfx.click(); };
 
 /* ---------- fidget toys: nothing here is counted or saved ---------- */
 
@@ -1017,7 +1119,8 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const buzz = ms => { if (P.sfx && navigator.vibrate) navigator.vibrate(ms); };
 let toy = 0;
 
-function markToy() { toyTabs.forEach((b, i) => b.setAttribute('aria-current', i === toy)); }
+// Only the toy on screen can be reached; the other two wait their turn.
+function markToy() { toyTabs.forEach((b, i) => { b.setAttribute('aria-current', i === toy); toys.children[i].inert = i !== toy; }); }
 function showToy(i, behavior) { toy = i; markToy(); toys.scrollTo({ left: i * toys.clientWidth, behavior }); }
 function openFidget(i) {
   $('fidget').showModal();
@@ -1064,11 +1167,17 @@ function turn(by) {
   angle += by;
   $('knob').style.transform = `rotate(${angle}deg)`;
   if (Math.floor(angle / 15) === before) return;
-  dial.setAttribute('aria-valuenow', ((Math.floor(angle / 15) % 24) + 24) % 24);
   if (performance.now() - lastTick < 22) return; // a fast spin should purr, not buzz
   lastTick = performance.now();
   sfx.detent();
   buzz(4);
+}
+// Spoken only once the dial settles; a spin would otherwise read out every click.
+const POINTS = ['Straight up', 'Upper right', 'Right', 'Lower right', 'Straight down', 'Lower left', 'Left', 'Upper left'];
+function sayDial() {
+  const deg = ((Math.round(angle / 15) * 15) % 360 + 360) % 360;
+  dial.setAttribute('aria-valuenow', deg);
+  dial.setAttribute('aria-valuetext', `${POINTS[Math.round(deg / 45) % 8]}, ${deg} degrees`);
 }
 function heading(e) {
   const r = dial.getBoundingClientRect();
@@ -1093,7 +1202,8 @@ function release(e) {
   spin = held || calm.matches ? 0 : Math.max(-2.5, Math.min(2.5, spin));
   let last = performance.now();
   const coast = t => {
-    if (grip || Math.abs(spin) < 0.01) return;
+    if (grip) return;
+    if (Math.abs(spin) < 0.01) return sayDial();
     const dt = Math.min(40, Math.max(0, t - last));
     last = t;
     turn(spin * dt);
@@ -1104,36 +1214,53 @@ function release(e) {
 }
 dial.addEventListener('pointerup', release);
 dial.addEventListener('pointercancel', release);
-dial.addEventListener('wheel', e => { e.preventDefault(); turn(Math.sign(e.deltaY) * 15); }, { passive: false });
+dial.addEventListener('wheel', e => { e.preventDefault(); turn(Math.sign(e.deltaY) * 15); sayDial(); }, { passive: false });
 dial.addEventListener('keydown', e => {
-  const by = { ArrowRight: 15, ArrowUp: 15, ArrowLeft: -15, ArrowDown: -15 }[e.key];
-  if (by) { e.preventDefault(); turn(by); }
+  const by = { ArrowRight: 15, ArrowUp: 15, ArrowLeft: -15, ArrowDown: -15, PageUp: 90, PageDown: -90, Home: -(((angle % 360) + 360) % 360) }[e.key];
+  if (by === undefined) return;
+  e.preventDefault();
+  spin = 0;
+  turn(by);
+  sayDial();
 });
 
 // Bubble wrap: tap, or drag across a row. A finished sheet refills itself.
 const wrap = $('wrap');
 for (let i = 0; i < 35; i++) {
   const b = document.createElement('button');
-  b.setAttribute('aria-label', 'Bubble');
+  b.setAttribute('aria-label', `Bubble ${i + 1} of 35`);
+  b.setAttribute('aria-pressed', false);
+  b.tabIndex = i ? -1 : 0; // one Tab stop, then arrows
   wrap.append(b);
 }
 function pop(b) {
   if (!b || b.parentNode !== wrap || b.classList.contains('pop')) return;
   b.classList.add('pop');
+  b.setAttribute('aria-pressed', true);
   sfx.pop();
   buzz(8);
   if (wrap.querySelector('button:not(.pop)')) return;
-  [...wrap.children].forEach((c, i) => setTimeout(() => c.classList.remove('pop'), 900 + i * 18));
+  [...wrap.children].forEach((c, i) => setTimeout(() => { c.classList.remove('pop'); c.setAttribute('aria-pressed', false); }, 900 + i * 18));
 }
 wrap.addEventListener('pointerdown', e => {
   if (e.target.hasPointerCapture(e.pointerId)) e.target.releasePointerCapture(e.pointerId);
   pop(e.target);
 });
 wrap.addEventListener('pointermove', e => { if (e.buttons) pop(document.elementFromPoint(e.clientX, e.clientY)); });
+wrap.addEventListener('keydown', e => {
+  const by = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 5, ArrowUp: -5 }[e.key], to = by && wrap.children[[...wrap.children].indexOf(e.target) + by];
+  if (by) e.preventDefault();
+  if (!to) return;
+  e.target.tabIndex = -1;
+  to.tabIndex = 0;
+  to.focus();
+});
 wrap.addEventListener('click', e => { if (e.detail === 0) pop(e.target); }); // keyboard
 
 $('log').onclick = () => {
   if (!commit(s => s.snapshots.push({ at: now(), ...structuredClone(s.deck) }))) return writeFailed($('deckMsg'));
+  reading = null; // show the new one
+  renderTrend();
   flash($('deckMsg'), '[SNAPSHOT LOGGED]');
   sfx.thud();
 };
@@ -1158,19 +1285,35 @@ $('ascii').onclick = async () => {
 
 /* ---------- export, import, markdown ---------- */
 
-$('export').onclick = () => {
-  S = load();
-  const data = { app: 'SYS.OFFLOAD', version: 1, exportedAt: now(), deck: S.deck, snapshots: S.snapshots, items: S.items };
+// Phones get the share sheet ("Save to Files") where it takes JSON; everyone else a download.
+async function saveFile(name, text) {
+  const file = new File([text], name, { type: 'application/json' });
+  if (coarse && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return true; }
+    catch (e) { if (e.name === 'AbortError') return false; }
+  }
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-  a.download = `sys-offload-${data.exportedAt.slice(0, 10)}.json`;
+  a.href = URL.createObjectURL(file);
+  a.download = name;
   document.body.append(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-  flash($('toast'), `[EXPORTED // ${S.items.length} ITEMS, ${S.snapshots.length} SNAPSHOTS]`);
+  return true;
+}
+
+async function backup() {
+  S = load();
+  const at = now();
+  const data = { app: 'SYS.OFFLOAD', version: 1, exportedAt: at, deck: S.deck, snapshots: S.snapshots, items: S.items };
+  if (!await saveFile(`sys-offload-${at.slice(0, 10)}.json`, JSON.stringify(data, null, 2))) return flash($('toast'), '[EXPORT CANCELLED]');
+  write('.safety', { ...safety(), at, later: null });
+  flash($('toast'), `[EXPORTED // ${data.items.length} ITEMS, ${data.snapshots.length} SNAPSHOTS]`);
   sfx.click();
-};
+  renderSafety();
+  checkSafety();
+}
+$('export').onclick = backup;
 
 $('import').onclick = () => $('file').click();
 $('file').addEventListener('change', async e => {
@@ -1183,26 +1326,89 @@ $('file').addEventListener('change', async e => {
   if (!data || !(Array.isArray(data.items) || Array.isArray(data.snapshots))) {
     return flash($('toast'), '[IMPORT FAILED // NO ITEMS IN FILE]', { ms: 6000 });
   }
-  let items = 0, snaps = 0;
-  // Merge only: existing records always win.
+  merge(data, 'IMPORTED');
+});
+
+// Merge only: existing records always win.
+function merge(data, verb) {
+  let items = 0, snaps = 0, deck = null;
+  const newIds = new Set(), newTimes = new Set();
   const ok = commit(s => {
-    if (data.deck && !s.items.length && !s.snapshots.length) s.deck = toReading(data.deck);
+    if (data.deck && !s.items.length && !s.snapshots.length) { deck = s.deck; s.deck = toReading(data.deck); }
     const ids = new Set(s.items.map(i => i.id));
     for (const i of (Array.isArray(data.items) ? data.items : []).map(toItem)) {
       if (!i || ids.has(i.id)) continue;
-      ids.add(i.id); s.items.push(i); items++;
+      ids.add(i.id); newIds.add(i.id); s.items.push(i); items++;
     }
     const times = new Set(s.snapshots.map(x => x.at));
     for (const x of toSnapshots(data.snapshots)) {
       if (times.has(x.at)) continue;
-      times.add(x.at); s.snapshots.push(x); snaps++;
+      times.add(x.at); newTimes.add(x.at); s.snapshots.push(x); snaps++;
     }
     s.snapshots = toSnapshots(s.snapshots);
   });
-  if (!ok) return writeFailed($('toast'));
-  flash($('toast'), `[IMPORTED // ${items} ITEMS, ${snaps} SNAPSHOTS]`, { ms: 5000 });
+  if (!ok) { writeFailed($('toast')); return false; }
+  const undo = () => commit(s => {
+    s.items = s.items.filter(i => !newIds.has(i.id));
+    s.snapshots = s.snapshots.filter(x => !newTimes.has(x.at));
+    if (deck) s.deck = deck;
+  });
+  flash($('toast'), `[${verb} // ${items} ITEMS, ${snaps} SNAPSHOTS]`, items + snaps ? { undo, after: '[UNDONE]' } : { ms: 5000 });
   sfx.thud();
-});
+  return true;
+}
+
+/* ---------- safety: backup reminder and recovery ---------- */
+
+function notice(text, ...buttons) {
+  const n = $('notice');
+  n.textContent = '';
+  n.hidden = !text;
+  if (!text) return;
+  const p = document.createElement('p');
+  p.textContent = text;
+  n.append(p);
+  for (const [label, act] of buttons) {
+    const b = document.createElement('button');
+    b.className = 'text';
+    b.textContent = `[ ${label} ]`;
+    b.onclick = act;
+    n.append(b);
+  }
+}
+function restoreDaily() {
+  const c = dailyCopy();
+  if (!c || !merge(c.data, 'RESTORED')) return;
+  write('.safety', { ...safety(), missing: false });
+  renderSafety();
+  checkSafety();
+}
+$('restore').onclick = restoreDaily;
+
+// One quiet line, and only when there is something to lose: ten or more records,
+// changed since the last export, two weeks on. LATER means two more weeks.
+function checkSafety() {
+  const f = safety(), c = dailyCopy();
+  if (f.missing && c) {
+    return notice(`Your saved data went missing. There's a copy from ${age(c.at)}.`, ['RESTORE', restoreDaily],
+      ['START FRESH', () => { write('.safety', { ...safety(), missing: false }); checkSafety(); }]);
+  }
+  const times = [...S.items.flatMap(i => [i.createdAt, i.doneAt]), ...S.snapshots.map(x => x.at)].filter(Boolean).map(t => Date.parse(t));
+  const from = f.at ? Date.parse(f.at) : Math.min(...times);
+  const due = S.items.length + S.snapshots.length >= 10 && Date.now() - from > 14 * DAY
+    && times.some(t => t > from) && !(f.later && Date.parse(f.later) > Date.now());
+  if (!due) return notice('');
+  notice(f.at ? `Last backup was ${age(f.at)}. Want a fresh one?` : 'This all lives on this device only. Want to keep a copy somewhere safe?', ['BACK UP', backup],
+    ['LATER', () => { write('.safety', { ...safety(), later: new Date(Date.now() + 14 * DAY).toISOString() }); notice(''); refocus(); }]);
+}
+function renderSafety() {
+  const f = safety(), c = dailyCopy();
+  $('backed').textContent = f.at ? `Last backup ${age(f.at)}` : 'Saved on this device only. No backup yet.';
+  // Offered only when the daily copy holds something the live buffer no longer does.
+  const ids = new Set(S.items.map(i => i.id)), lost = c ? c.data.items.filter(i => !ids.has(i.id)).length : 0;
+  $('restore').hidden = !lost;
+  $('restore').textContent = `[ BRING BACK ${lost} REMOVED // COPY FROM ${c ? age(c.at).toUpperCase() : ''} ]`;
+}
 
 $('copyMd').onclick = async () => {
   S = load();
@@ -1240,64 +1446,118 @@ $('rows').addEventListener('click', e => {
   if (!coarse) $('search').focus({ preventScroll: true });
 });
 
+let view = 'open';
+document.querySelectorAll('[data-view]').forEach(b => { b.onclick = () => { view = b.dataset.view; $('rows').scrollTop = 0; renderRows(); sfx.click(); }; });
+
+// Marks search hits inside text that is already safely on the page.
+function highlight(el, words) {
+  if (!words.length) return;
+  const re = new RegExp(words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'gi');
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const n of nodes) {
+    const parts = [];
+    let last = 0;
+    for (const m of n.data.matchAll(re)) {
+      const k = document.createElement('mark');
+      k.textContent = m[0];
+      parts.push(n.data.slice(last, m.index), k);
+      last = m.index + m[0].length;
+    }
+    if (parts.length) n.replaceWith(...parts, n.data.slice(last));
+  }
+}
+
 function renderRows() {
-  const ul = $('rows'), top = ul.scrollTop;
+  const ul = $('rows'), top = ul.scrollTop, done = view === 'done';
   ul.textContent = '';
   if ($('raw').hidden) return;
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
   const words = $('search').value.toLowerCase().split(/\s+/).filter(Boolean);
-  const list = openItems().filter(i => words.every(w => (i.tag + ' ' + i.text).toLowerCase().includes(w)));
+  const all = done ? S.items.filter(i => i.status === 'done').sort((a, b) => (a.doneAt || '') < (b.doneAt || '') ? 1 : -1) : openItems();
+  const list = all.filter(i => words.every(w => (i.tag + ' ' + i.text).toLowerCase().includes(w)));
   for (const i of list) {
     const li = document.createElement('li');
     li.dataset.id = i.id;
-    li.innerHTML = '<span class="tag"></span><span class="txt"></span><button class="text" data-act="done">done</button><button class="text" data-act="drop">drop</button>';
-    li.children[0].textContent = i.tag;
-    li.children[1].title = 'added ' + age(i.createdAt);
-    linkify(li.children[1], i.text);
+    li.innerHTML = `<div class="body"><div class="txt"></div><span class="meta label"></span></div><button class="text" data-act="${done ? 'reopen' : 'done'}">${done ? 'reopen' : 'done'}</button><button class="text" data-act="drop">drop</button>`;
+    const held = i.id === S.current && !done, txt = li.querySelector('.txt'), meta = li.querySelector('.meta');
+    meta.textContent = `${i.tag}, ${done ? 'done ' + age(i.doneAt || i.createdAt) : held ? 'up now in Next' : 'added ' + age(i.createdAt)}`;
+    meta.classList.toggle('held', held);
+    linkify(txt, i.text);
+    highlight(txt, words);
+    li.querySelectorAll('button').forEach(b => b.setAttribute('aria-label', `${b.textContent}: ${i.text.slice(0, 60)}`));
     ul.append(li);
   }
   ul.scrollTop = top;
+  $('found').textContent = words.length ? `${list.length} of ${all.length}` : '';
   $('none').hidden = list.length > 0;
-  $('none').textContent = words.length ? 'No matches.' : 'Buffer is empty.';
+  $('none').textContent = words.length ? 'No matches.' : done ? 'Nothing finished yet.' : 'Buffer is empty.';
 }
 
 /* ---------- render ---------- */
 
+let reading = null; // time of the snapshot being read; null follows the newest
 function renderTrend() {
   const snaps = S.snapshots.slice(-7);
+  let at = snaps.findIndex(x => x.at === reading);
+  if (at < 0) at = snaps.length - 1;
   const x = i => i * 20, y = v => 38 - v * 0.36;
   for (const g of GAUGES) {
     const lane = $('l-' + g.id), svg = lane.querySelector('svg'), vals = snaps.map(s => s[g.id]);
     let out = '';
-    for (let i = 0; i < 7; i++) out += `<path class="slot" d="M${x(i)} 0V40"/>`;
+    for (let i = 0; i < 7; i++) out += `<path class="slot${i === at ? ' at' : ''}" d="M${x(i)} 0V40"/>`;
     if (vals.length > 1) out += `<path class="area" d="M0 40L${vals.map((v, i) => x(i) + ' ' + y(v)).join('L')}L${x(vals.length - 1)} 40Z"/><polyline class="wire" points="${vals.map((v, i) => x(i) + ',' + y(v)).join(' ')}"/>`;
     // Near-zero-length strokes stay round however wide the graph is stretched.
     vals.forEach((v, i) => { out += `<path class="dot${isHot(g, v) ? ' hot' : ''}" d="M${x(i)} ${y(v)}h.001"/>`; });
     svg.innerHTML = out;
     svg.setAttribute('aria-label', vals.length ? `${g.name}, oldest to newest: ${vals.map(v => v + '%').join(', ')}` : `${g.name}: no snapshots`);
-    const last = vals.at(-1);
+    const last = vals[at];
     lane.classList.toggle('hot', vals.length > 0 && isHot(g, last));
     lane.querySelector('output').textContent = vals.length ? last + '%' : '--';
   }
-  $('from').textContent = snaps.length ? stamp(snaps[0].at) : 'Log a snapshot to start the graph.';
-  $('to').textContent = snaps.length > 1 ? stamp(snaps.at(-1).at) : '';
+  const days = $('days');
+  while (days.children.length > snaps.length) days.lastChild.remove();
+  snaps.forEach((snap, i) => {
+    let b = days.children[i];
+    if (!b) {
+      b = document.createElement('button');
+      b.style.left = `${i / 6 * 100}%`;
+      days.append(b);
+    }
+    b.textContent = two(new Date(snap.at).getDate());
+    b.setAttribute('aria-label', 'Snapshot ' + stamp(snap.at));
+    b.setAttribute('aria-pressed', i === at);
+    b.onclick = () => { reading = snap.at; renderTrend(); sfx.detent(); };
+  });
+  const p = $('reading'), snap = snaps[at];
+  if (!snap) { p.textContent = 'Log a snapshot to start the graph.'; return; }
+  const when = document.createElement('b');
+  when.textContent = stamp(snap.at);
+  p.replaceChildren(when, `  ${GAUGES.map(g => `${g.name} ${word(g, snap[g.id]).toLowerCase()}`).join(', ')}${snap.flags.length ? '. ' + snap.flags.join(', ') : ''}`);
 }
 
 function renderAges() {
   const cur = currentItem(), last = S.snapshots.at(-1);
   $('tickMeta').textContent = cur ? `${cur.tag}, added ${age(cur.createdAt)}` : '';
-  $('lastSnap').textContent = last ? age(last.at) : '';
+  $('lastSnap').textContent = last ? 'latest ' + age(last.at) : '';
+  renderSafety();
 }
 
-let shownTick = null;
+let shownTick = null, drawn = false;
+for (const id of ['idle', 'card']) $(id).addEventListener('animationend', () => $(id).classList.remove('rise'));
 function render() {
   const cur = currentItem();
   $('idle').hidden = !!cur;
   $('card').hidden = !cur;
+  $('idleMsg').textContent = openItems().length ? 'One thing at a time.' : 'Nothing waiting.';
   $('navNext').classList.toggle('held', !!cur);
   if ((cur ? cur.id : null) !== shownTick) {
     shownTick = cur ? cur.id : null;
     linkify($('tickText'), cur ? cur.text : '');
+    // Only when the card really changes, never on a re-layout or a tab switch.
+    if (drawn) (cur ? $('card') : $('idle')).classList.add('rise');
   }
+  drawn = true;
   for (const g of GAUGES) {
     const v = S.deck[g.id], box = $('g-' + g.id), input = $(g.id), text = `${v}% ${word(g, v)}`;
     if (+input.value !== v) input.value = v;
@@ -1364,11 +1624,11 @@ if (isMac) { $('kK').textContent = '⌘K'; $('kP').textContent = '⌘↵'; }
   c.width = c.height = 180;
   const x = c.getContext('2d');
   x.scale(180 / 512, 180 / 512);
-  x.fillStyle = '#0D1217'; x.fillRect(0, 0, 512, 512);
-  x.fillStyle = '#161C23'; x.fillRect(96, 96, 320, 320);
+  x.fillStyle = '#0A0A0C'; x.fillRect(0, 0, 512, 512);
+  x.fillStyle = '#141519'; x.fillRect(96, 96, 320, 320);
   x.strokeStyle = '#55575F'; x.lineWidth = 8; x.strokeRect(96, 96, 320, 320);
   x.strokeStyle = '#E4E4E7'; x.lineWidth = 32; x.stroke(new Path2D('M160 184l72 72-72 72M264 328h88'));
-  x.fillStyle = '#4FCB8A'; x.beginPath(); x.arc(344, 168, 24, 0, 7); x.fill();
+  x.fillStyle = '#FF5500'; x.beginPath(); x.arc(344, 168, 24, 0, 7); x.fill();
   const l = document.createElement('link');
   l.rel = 'apple-touch-icon';
   l.href = c.toDataURL('image/png');
@@ -1385,8 +1645,24 @@ if (matchMedia('(display-mode: standalone)').matches && navigator.storage && nav
 loadPrefs();
 applyPrefs();
 goTab('dump');
-S = load();
-render();
+{
+  let gone = false;
+  try { gone = localStorage.getItem(KEY) === null && !!dailyCopy(); } catch {}
+  if (gone) write('.safety', { ...safety(), missing: true });
+  S = load();
+  const broke = damaged, copy = dailyCopy();
+  if (broke) commit(() => {}); // settle on the recovered state; the original stays in .corrupt
+  else keepDaily(S);
+  render();
+  checkSafety();
+  if (broke) {
+    notice(copy ? `Your saved data was damaged, so this is the copy from ${age(copy.at)}. The damaged file was kept.` : 'Your saved data was damaged and could not be read. The damaged file was kept.',
+      ['SAVE DAMAGED FILE', () => saveFile('sys-offload-damaged.txt', localStorage.getItem(KEY + '.corrupt') || '')],
+      ['OK', () => { checkSafety(); refocus(); }]);
+  }
+  const draft = read('.draft');
+  if (typeof draft === 'string') setDump(draft);
+}
 dump.focus();
 </script>
 </body>
