@@ -18,7 +18,7 @@ Vanilla HTML, CSS and JS. No dependencies, no build step, no network calls. Work
 
 **Next tick** shows one item, oldest first. `DONE` finishes it, `SNOOZE` sends it to the back of the queue, `DROP` deletes it. Done and dropped items can be undone for 7 seconds.
 
-**Telemetry** is three sliders (RAM, CPU, PWR) and six switches. `ZONING OUT` brings up links to YouTube and Reddit. `LOG SNAPSHOT` adds a point to the graph, which shows the last seven. `COPY ASCII CARD` puts this on the clipboard:
+**Telemetry** is three sliders (RAM, CPU, PWR) and six switches. `ZONING OUT` brings up YouTube, Reddit and `FIDGET`: a clicky key, a dial and bubble wrap. Nothing in there is counted or saved. `LOG SNAPSHOT` adds a point to the graph, which shows the last seven. `COPY ASCII CARD` puts this on the clipboard:
 
 ```
 +------------------------------------------------+

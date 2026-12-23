@@ -311,6 +311,61 @@ dialog .in { padding: 28px 24px 24px; }
 #whisper:hover, #whisper.lit { opacity: 1; }
 #whisper::selection { background: var(--ink); }
 
+/* ---------- fidget ---------- */
+#zone button { grid-column: 1 / -1; }
+#fidget { width: min(460px, 100vw); height: min(640px, 100dvh); max-width: none; max-height: none; overflow: hidden; overscroll-behavior: contain; }
+#fidget[open] { display: flex; flex-direction: column; }
+#fidget .bar { flex: none; padding: 8px 12px 8px 20px; padding-top: calc(8px + env(safe-area-inset-top)); }
+#toys { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+#toys::-webkit-scrollbar { display: none; }
+.toy { flex: 0 0 100%; display: grid; place-items: center; scroll-snap-align: center; scroll-snap-stop: always; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#toyTabs { flex: none; display: flex; padding: 0 12px calc(8px + env(safe-area-inset-bottom)); }
+#toyTabs button { flex: 1; min-height: 48px; padding: 0; background: none; border: 0; color: var(--dim); font: 500 13px/1 var(--sans); }
+#toyTabs [aria-current=true] { color: var(--led); }
+
+/* The cap sits 18px proud of its base and sinks to 3px. */
+#cap { width: 210px; height: 210px; padding: 0 0 18px; background: none; border: 0; touch-action: manipulation; }
+#cap .base { display: block; height: 100%; padding: 12px; background: var(--well); border: 1px solid var(--edge); border-radius: 26px; }
+#cap .side { display: block; height: 100%; background: var(--key2); border-radius: 18px; transform: translateY(-3px); }
+#cap .top {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: linear-gradient(var(--key), var(--key2));
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  font-size: 44px;
+  transform: translateY(-18px);
+  transition: transform .07s ease-out;
+}
+#cap.down .top { transform: translateY(-3px); transition-duration: .025s; border-color: var(--led); color: var(--led); }
+
+#dial { position: relative; width: 250px; height: 250px; border-radius: 50%; touch-action: none; cursor: grab; }
+#dial:active { cursor: grabbing; }
+/* 24 fixed marks, one per click. */
+#dial .marks {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -.6deg, var(--edge) 0 1.2deg, transparent 1.2deg 15deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 90%, #000 90.5%);
+  mask: radial-gradient(closest-side, transparent 90%, #000 90.5%);
+}
+#knob { position: absolute; inset: 22px; border-radius: 50%; background: repeating-conic-gradient(var(--key) 0 3deg, var(--edge) 3deg 5deg); }
+#knob::before { content: ""; position: absolute; inset: 10px; border-radius: 50%; background: var(--key2); border: 1px solid var(--edge); }
+#knob::after { content: ""; position: absolute; top: 24px; left: calc(50% - 3px); width: 6px; height: 34px; border-radius: 3px; background: var(--led); }
+
+#wrap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: min(310px, 86vw, 54dvh); touch-action: none; }
+#wrap button {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--ink) 34%, var(--key)) 0 12%, var(--key) 42%, var(--key2));
+  transition: transform .25s, background-color .25s;
+}
+#wrap .pop { background: var(--well); border-color: var(--line); transform: scale(.88); transition-duration: .05s; }
+
 /* ---------- phone: one job per tab ---------- */
 @media (max-width: 860px) {
   :root { --pad: 16px; --nav: 64px; }
@@ -324,6 +379,7 @@ dialog .in { padding: 28px 24px 24px; }
   [data-tab=status] :is(.cmd, .tick) { display: none; }
   header .switches { width: 100%; margin: 0; gap: 12px; justify-content: space-between; }
 
+  #fidget { width: 100vw; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
   .cmd { padding: 12px 12px 4px; }
   .keys { display: none; }
   .prompt { padding: 14px; gap: 10px; }
@@ -485,6 +541,16 @@ dialog .in { padding: 28px 24px 24px; }
     <p id="whisper"></p>
     <button class="key" id="aboutClose">[ CLOSE ]</button>
   </div>
+</dialog>
+
+<dialog id="fidget" aria-labelledby="fidgetH">
+  <div class="bar"><h2 class="title" id="fidgetH">Fidget</h2><button class="text" id="fidgetClose">[ CLOSE ]</button></div>
+  <div id="toys" tabindex="-1">
+    <div class="toy"><button id="cap" aria-label="Clicky key"><span class="base"><span class="side"><span class="top">&#8629;</span></span></span></button></div>
+    <div class="toy"><div id="dial" role="slider" tabindex="0" aria-label="Dial" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0"><div class="marks"></div><div id="knob"></div></div></div>
+    <div class="toy"><div id="wrap" role="group" aria-label="Bubble wrap"></div></div>
+  </div>
+  <div id="toyTabs"><button>Key</button><button>Dial</button><button>Bubbles</button></div>
 </dialog>
 
 <script>
@@ -689,6 +755,15 @@ const sfx = {
     { type: 'square', from: 1100, to: 420, len: 0.014, gain: 0.045, cut: 2200 },
     { type: 'triangle', from: 240, to: 110, len: 0.03, gain: 0.1, cut: 700 }
   ]),
+  capDown: () => play([
+    { type: 'square', from: 1700, to: 600, len: 0.014, gain: 0.05, cut: 2800 },
+    { type: 'triangle', from: 210, to: 80, len: 0.06, gain: 0.26, cut: 600 }
+  ]),
+  capUp: () => play([{ type: 'square', from: 2300, to: 1100, len: 0.01, gain: 0.03, cut: 3400 }]),
+  pop: () => {
+    const f = 260 + Math.random() * 120; // no two bubbles sound quite the same
+    play([{ type: 'sine', from: f, to: f * 3, len: 0.045, gain: 0.2 }]);
+  },
   detent: () => play([{ type: 'square', from: 900, to: 600, len: 0.008, gain: 0.022, cut: 1800 }])
 };
 
@@ -895,6 +970,129 @@ for (const [name, url] of ZONE_LINKS) {
   a.textContent = `[ ${name} ]`;
   $('zone').append(a);
 }
+{
+  const b = document.createElement('button');
+  b.className = 'key';
+  b.id = 'fidgetBtn';
+  b.textContent = '[ FIDGET ]';
+  b.onclick = openFidget;
+  $('zone').append(b);
+}
+
+/* ---------- fidget toys: nothing here is counted or saved ---------- */
+
+const toys = $('toys'), toyTabs = [...$('toyTabs').children];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const buzz = ms => { if (P.sfx && navigator.vibrate) navigator.vibrate(ms); };
+let toy = 0;
+
+function markToy() { toyTabs.forEach((b, i) => b.setAttribute('aria-current', i === toy)); }
+function showToy(i, behavior) { toy = i; markToy(); toys.scrollTo({ left: i * toys.clientWidth, behavior }); }
+function openFidget() {
+  $('fidget').showModal();
+  toys.focus({ preventScroll: true });
+  showToy(toy, 'instant'); // back to whichever toy was open last
+  sfx.click();
+}
+toyTabs.forEach((b, i) => { b.onclick = () => showToy(i, calm.matches ? 'instant' : 'smooth'); });
+toys.addEventListener('scroll', () => {
+  if (!toys.clientWidth) return; // closing the panel, not swiping
+  toy = Math.round(toys.scrollLeft / toys.clientWidth);
+  markToy();
+});
+addEventListener('resize', () => { if ($('fidget').open) showToy(toy, 'instant'); });
+$('fidgetClose').onclick = () => $('fidget').close();
+$('fidget').addEventListener('click', e => { if (e.target === $('fidget')) $('fidget').close(); });
+$('fidget').addEventListener('close', () => { spin = 0; press(false); });
+$('fidget').addEventListener('contextmenu', e => e.preventDefault());
+
+// Key
+const cap = $('cap');
+function press(down) {
+  if (cap.classList.contains('down') === down) return;
+  cap.classList.toggle('down', down);
+  if (down) { sfx.capDown(); buzz(12); } else if ($('fidget').open) sfx.capUp();
+}
+cap.addEventListener('pointerdown', () => press(true));
+for (const t of ['pointerup', 'pointercancel', 'blur']) addEventListener(t, () => press(false));
+cap.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') press(true); });
+cap.addEventListener('keyup', () => press(false));
+
+// Dial: 24 clicks a turn. Let go mid-turn and it coasts to a stop.
+const dial = $('dial');
+let angle = 0, spin = 0, grip = null, lastTick = 0;
+function turn(by) {
+  const before = Math.floor(angle / 15);
+  angle += by;
+  $('knob').style.transform = `rotate(${angle}deg)`;
+  if (Math.floor(angle / 15) === before) return;
+  dial.setAttribute('aria-valuenow', ((Math.floor(angle / 15) % 24) + 24) % 24);
+  if (performance.now() - lastTick < 22) return; // a fast spin should purr, not buzz
+  lastTick = performance.now();
+  sfx.detent();
+  buzz(4);
+}
+function heading(e) {
+  const r = dial.getBoundingClientRect();
+  return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI;
+}
+dial.addEventListener('pointerdown', e => {
+  dial.setPointerCapture(e.pointerId);
+  grip = { at: heading(e), t: e.timeStamp };
+  spin = 0;
+});
+dial.addEventListener('pointermove', e => {
+  if (!grip) return;
+  const at = heading(e), by = ((at - grip.at + 540) % 360) - 180, dt = Math.max(1, e.timeStamp - grip.t);
+  spin = spin * 0.6 + (by / dt) * 0.4; // degrees per ms, smoothed
+  grip = { at, t: e.timeStamp };
+  turn(by);
+});
+function release(e) {
+  if (!grip) return;
+  const held = e.timeStamp - grip.t > 80;
+  grip = null;
+  spin = held || calm.matches ? 0 : Math.max(-2.5, Math.min(2.5, spin));
+  let last = performance.now();
+  const coast = t => {
+    if (grip || Math.abs(spin) < 0.01) return;
+    const dt = Math.min(40, Math.max(0, t - last));
+    last = t;
+    turn(spin * dt);
+    spin *= Math.exp(-dt / 700);
+    requestAnimationFrame(coast);
+  };
+  requestAnimationFrame(coast);
+}
+dial.addEventListener('pointerup', release);
+dial.addEventListener('pointercancel', release);
+dial.addEventListener('wheel', e => { e.preventDefault(); turn(Math.sign(e.deltaY) * 15); }, { passive: false });
+dial.addEventListener('keydown', e => {
+  const by = { ArrowRight: 15, ArrowUp: 15, ArrowLeft: -15, ArrowDown: -15 }[e.key];
+  if (by) { e.preventDefault(); turn(by); }
+});
+
+// Bubble wrap: tap, or drag across a row. A finished sheet refills itself.
+const wrap = $('wrap');
+for (let i = 0; i < 35; i++) {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', 'Bubble');
+  wrap.append(b);
+}
+function pop(b) {
+  if (!b || b.parentNode !== wrap || b.classList.contains('pop')) return;
+  b.classList.add('pop');
+  sfx.pop();
+  buzz(8);
+  if (wrap.querySelector('button:not(.pop)')) return;
+  [...wrap.children].forEach((c, i) => setTimeout(() => c.classList.remove('pop'), 900 + i * 18));
+}
+wrap.addEventListener('pointerdown', e => {
+  if (e.target.hasPointerCapture(e.pointerId)) e.target.releasePointerCapture(e.pointerId);
+  pop(e.target);
+});
+wrap.addEventListener('pointermove', e => { if (e.buttons) pop(document.elementFromPoint(e.clientX, e.clientY)); });
+wrap.addEventListener('click', e => { if (e.detail === 0) pop(e.target); }); // keyboard
 
 $('log').onclick = () => {
   if (!commit(s => s.snapshots.push({ at: now(), ...structuredClone(s.deck) }))) return writeFailed($('deckMsg'));
@@ -1096,21 +1294,21 @@ addEventListener('keydown', e => {
   if (mod && e.key.toLowerCase() === 'k') {
     e.preventDefault();
     hit('kK');
-    if ($('about').open) $('about').close();
+    document.querySelectorAll('dialog[open]').forEach(d => d.close());
     goTab('dump');
     dump.focus();
   } else if (mod && e.key === 'Enter') {
     e.preventDefault();
     if (e.repeat) return;
     hit('kP');
-    if ($('about').open) $('about').close();
+    document.querySelectorAll('dialog[open]').forEach(d => d.close());
     goTab('next');
     pull();
   } else if (e.key === 'Enter') hit('kE');
   else if (e.key === 'Escape') {
     hit('kX');
     // An open dialog closes itself on Escape; the drawer needs a hand.
-    if (!$('about').open && !$('raw').hidden) { e.preventDefault(); toggleRaw(false); }
+    if (!document.querySelector('dialog[open]') && !$('raw').hidden) { e.preventDefault(); toggleRaw(false); }
   }
 }, true);
 
