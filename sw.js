@@ -1,8 +1,9 @@
-// SYS.OFFLOAD service worker: cache-first, refreshed in the background.
-// Every load is served from cache. When online, a fresh copy is fetched for the
-// next launch, so a push to GitHub shows up on the second open with no version bump.
+// SYS.OFFLOAD service worker. Opening the app asks the network first, so updates
+// show straight away; offline, or after WAIT ms of slow signal, the saved copy opens.
+// Everything else is cache-first and refreshed in the background.
 const PREFIX = 'sys-offload-';
 const CACHE = PREFIX + 'v1';
+const WAIT = 1500;
 const SHELL = ['./', './manifest.json'];
 
 self.addEventListener('install', event => {
@@ -35,7 +36,11 @@ self.addEventListener('fetch', event => {
     return response;
   });
   event.waitUntil(refresh.catch(() => {}));
-  event.respondWith(
-    caches.open(CACHE).then(cache => cache.match(key)).then(hit => hit || refresh)
-  );
+  const saved = caches.open(CACHE).then(cache => cache.match(key));
+  event.respondWith(saved.then(hit => {
+    if (!hit) return refresh;
+    if (request.mode !== 'navigate') return hit;
+    const slow = new Promise(done => setTimeout(done, WAIT, hit));
+    return Promise.race([refresh.then(fresh => fresh.ok ? fresh : hit, () => hit), slow]);
+  }));
 });

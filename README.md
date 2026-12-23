@@ -18,7 +18,7 @@ Vanilla HTML, CSS and JS. No dependencies, no build step, no network calls. Work
 
 **Next tick** shows one item, oldest first. `DONE` finishes it, `SNOOZE` sends it to the back of the queue, `DROP` deletes it. Done and dropped items can be undone for 7 seconds.
 
-**Telemetry** is three sliders (RAM, CPU, PWR) and six switches. `ZONING OUT` brings up YouTube, Reddit and `FIDGET`: a clicky key, a dial and bubble wrap. Nothing in there is counted or saved. `LOG SNAPSHOT` adds a point to the graph, which shows the last seven. `COPY ASCII CARD` puts this on the clipboard:
+**Telemetry** is three sliders (RAM, CPU, PWR) and six switches. `LOG SNAPSHOT` adds a point to the graph, which shows the last seven. `COPY ASCII CARD` puts this on the clipboard:
 
 ```
 +------------------------------------------------+
@@ -33,9 +33,11 @@ Vanilla HTML, CSS and JS. No dependencies, no build step, no network calls. Work
 +------------------------------------------------+
 ```
 
-On a phone it's three tabs: **Dump**, **Next** and **Status**. On a wide screen everything is on one page.
+**Zone** has a clicky key, a dial, bubble wrap, YouTube and Reddit. Nothing in there is counted or saved.
 
-Themes, scanlines and sound are in the top bar, or under **Status** on a phone.
+On a phone it's four tabs: **Dump**, **Next**, **Zone** and **Status**. On a wide screen everything is on one page.
+
+Themes, scanlines and sound are in the top bar, or under **Status** > `MORE` on a phone.
 
 ## Run locally
 

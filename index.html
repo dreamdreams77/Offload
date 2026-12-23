@@ -146,13 +146,13 @@ header .switches { display: flex; gap: 28px; margin-left: auto; }
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto auto;
-  grid-template-areas: "cmd cmd" "tick deck" "trend deck" "buf buf";
+  grid-template-rows: auto 1fr auto auto auto;
+  grid-template-areas: "cmd cmd" "tick deck" "zone deck" "trend deck" "buf buf";
   gap: 14px;
 }
 .panel { min-width: 0; padding: var(--pad); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
 .bar { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-nav { display: none; }
+nav, #more { display: none; }
 
 /* ---------- dump ---------- */
 .cmd { grid-area: cmd; padding: 16px; padding-bottom: 6px; }
@@ -255,7 +255,6 @@ input[type=range]::-moz-range-thumb { box-sizing: border-box; width: 16px; heigh
 .dip { width: 100%; min-height: 48px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--well); }
 .dip[aria-checked=true] { color: var(--ink); border-color: var(--led); background: color-mix(in srgb, var(--led) 12%, var(--well)); }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-#zone { margin: 0 0 16px; }
 #deckMsg { min-height: 18px; margin-top: 12px; }
 
 /* ---------- trend ---------- */
@@ -312,7 +311,10 @@ dialog .in { padding: 28px 24px 24px; }
 #whisper::selection { background: var(--ink); }
 
 /* ---------- fidget ---------- */
-#zone button { grid-column: 1 / -1; }
+.zone { grid-area: zone; }
+#toyBtns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0 20px; }
+#toyBtns .key { padding: 8px 4px; }
+#zone { margin-top: 12px; }
 #fidget { width: min(460px, 100vw); height: min(640px, 100dvh); max-width: none; max-height: none; overflow: hidden; overscroll-behavior: contain; }
 #fidget[open] { display: flex; flex-direction: column; }
 #fidget .bar { flex: none; padding: 8px 12px 8px 20px; padding-top: calc(8px + env(safe-area-inset-top)); }
@@ -374,10 +376,22 @@ dialog .in { padding: 28px 24px 24px; }
   header { flex-wrap: wrap; justify-content: space-between; padding: 0 4px; }
   #sub { display: block; font: 12px/1.4 var(--mono); color: var(--dim); }
   .grid { display: flex; flex-direction: column; }
-  [data-tab=dump] :is(.tick, .deck, .trend, .buf, .switches),
-  [data-tab=next] :is(.cmd, .deck, .trend, .buf, .switches),
-  [data-tab=status] :is(.cmd, .tick) { display: none; }
-  header .switches { width: 100%; margin: 0; gap: 12px; justify-content: space-between; }
+  [data-tab=dump] :is(.tick, .zone, .deck, #more, .trend, .buf, .switches),
+  [data-tab=next] :is(.cmd, .zone, .deck, #more, .trend, .buf, .switches),
+  [data-tab=zone] :is(.cmd, .tick, .deck, #more, .trend, .buf, .switches),
+  [data-tab=status] :is(.cmd, .tick, .zone),
+  #more[aria-expanded=false] ~ * { display: none; }
+  .switches { display: flex; gap: 12px; justify-content: space-between; padding: 0 4px; }
+
+  #toyBtns .key { min-height: 104px; border-radius: 12px; }
+  #zone .key { min-height: 72px; border-radius: 12px; }
+
+  /* Status: the sliders and switches first, the rest waits under MORE. */
+  .deck .title, .ends { display: none; }
+  .gauge + .gauge { margin-top: 10px; }
+  .dips { gap: 8px; margin: 14px 0 12px; }
+  #deckMsg { margin-top: 8px; min-height: 0; }
+  #more { display: flex; width: 100%; background: none; border-color: transparent; color: var(--dim); }
 
   #fidget { width: 100vw; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
   .cmd { padding: 12px 12px 4px; }
@@ -398,7 +412,7 @@ dialog .in { padding: 28px 24px 24px; }
 
   .buf > .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #raw .tools { gap: 0 20px; }
-  .buf > .tools > :first-child { grid-column: 1 / -1; margin: 0; }
+  .buf > .tools > :is(:first-child, #ascii) { grid-column: 1 / -1; margin: 0; }
 
   nav {
     position: fixed;
@@ -492,13 +506,21 @@ dialog .in { padding: 28px 24px 24px; }
       <h2 class="title" id="deckH">Telemetry</h2>
       <div id="gauges"></div>
       <div class="dips" id="dips" role="group" aria-label="Status switches"></div>
-      <div class="pair" id="zone" hidden></div>
       <div class="pair">
         <button class="key" id="log">[ LOG SNAPSHOT ]</button>
         <button class="key" id="ascii">[ COPY ASCII CARD ]</button>
       </div>
       <div class="msg" id="deckMsg" role="status"></div>
     </section>
+
+    <section class="panel zone" aria-labelledby="zoneH">
+      <h2 class="title" id="zoneH">Fidget</h2>
+      <div id="toyBtns"></div>
+      <h2 class="title">Zone out</h2>
+      <div class="pair" id="zone"></div>
+    </section>
+
+    <button class="key" id="more" aria-expanded="false">[ MORE ]</button>
 
     <section class="panel trend" aria-labelledby="trendH">
       <div class="bar"><h2 class="title" id="trendH">Last 7 snapshots</h2><span class="label" id="lastSnap"></span></div>
@@ -529,6 +551,7 @@ dialog .in { padding: 28px 24px 24px; }
 <nav aria-label="Screens">
   <button data-go="dump"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l5 5-5 5M12.5 17H19"/></svg>Dump</button>
   <button data-go="next" id="navNext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Next</button>
+  <button data-go="zone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>Zone</button>
   <button data-go="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-6M12 19V5M19 19v-9"/></svg>Status</button>
 </nav>
 
@@ -914,7 +937,7 @@ $('card').addEventListener('click', e => {
 /* ---------- phone tabs ---------- */
 
 // Wide screens show everything at once and ignore the current tab.
-const TABS = { dump: '// BRAIN DUMP', next: '// NEXT TICK', status: '// TELEMETRY' };
+const TABS = { dump: '// BRAIN DUMP', next: '// NEXT TICK', zone: '// ZONE OUT', status: '// TELEMETRY' };
 function goTab(t) {
   document.body.dataset.tab = t;
   $('sub').textContent = TABS[t];
@@ -970,14 +993,22 @@ for (const [name, url] of ZONE_LINKS) {
   a.textContent = `[ ${name} ]`;
   $('zone').append(a);
 }
-{
-  const b = document.createElement('button');
-  b.className = 'key';
-  b.id = 'fidgetBtn';
-  b.textContent = '[ FIDGET ]';
-  b.onclick = openFidget;
-  $('zone').append(b);
+
+// Phones: the rarely used controls live at the bottom of Status, under MORE.
+const phone = matchMedia('(max-width: 860px)');
+const switches = document.querySelector('.switches');
+function dock() {
+  if (phone.matches) { document.querySelector('.buf > .tools').append($('ascii')); document.querySelector('.grid').append(switches); }
+  else { $('log').after($('ascii')); document.querySelector('header').append(switches); }
 }
+phone.addEventListener('change', dock);
+dock();
+$('more').onclick = () => {
+  const open = $('more').getAttribute('aria-expanded') !== 'true';
+  $('more').setAttribute('aria-expanded', open);
+  $('more').textContent = open ? '[ LESS ]' : '[ MORE ]';
+  sfx.click();
+};
 
 /* ---------- fidget toys: nothing here is counted or saved ---------- */
 
@@ -988,12 +1019,19 @@ let toy = 0;
 
 function markToy() { toyTabs.forEach((b, i) => b.setAttribute('aria-current', i === toy)); }
 function showToy(i, behavior) { toy = i; markToy(); toys.scrollTo({ left: i * toys.clientWidth, behavior }); }
-function openFidget() {
+function openFidget(i) {
   $('fidget').showModal();
   toys.focus({ preventScroll: true });
-  showToy(toy, 'instant'); // back to whichever toy was open last
+  showToy(i, 'instant');
   sfx.click();
 }
+toyTabs.forEach((t, i) => {
+  const b = document.createElement('button');
+  b.className = 'key';
+  b.textContent = t.textContent.toUpperCase();
+  b.onclick = () => openFidget(i);
+  $('toyBtns').append(b);
+});
 toyTabs.forEach((b, i) => { b.onclick = () => showToy(i, calm.matches ? 'instant' : 'smooth'); });
 toys.addEventListener('scroll', () => {
   if (!toys.clientWidth) return; // closing the panel, not swiping
@@ -1114,7 +1152,7 @@ function asciiCard(d, at) {
 $('ascii').onclick = async () => {
   S = load();
   const ok = await copy(asciiCard(S.deck, now()));
-  flash($('deckMsg'), ok ? '[CARD COPIED TO CLIPBOARD]' : '[COPY BLOCKED BY BROWSER]');
+  flash($('toast'), ok ? '[CARD COPIED TO CLIPBOARD]' : '[COPY BLOCKED BY BROWSER]');
   if (ok) sfx.click();
 };
 
@@ -1269,7 +1307,6 @@ function render() {
     box.querySelector('output').textContent = text;
   }
   [...$('dips').children].forEach((b, n) => b.setAttribute('aria-checked', S.deck.flags.includes(FLAGS[n])));
-  $('zone').hidden = !S.deck.flags.includes('ZONING OUT');
   const n = openItems().length, open = !$('raw').hidden;
   $('rawBtn').textContent = `[ ${open ? 'CLOSE' : 'INSPECT'} BUFFER (${n}) ]`;
   $('rawBtn').setAttribute('aria-expanded', open);
