@@ -33,7 +33,9 @@ Vanilla HTML, CSS and JS. No dependencies, no build step, no network calls. Work
 +------------------------------------------------+
 ```
 
-Themes, scanlines and sound are in the top bar.
+On a phone it's three tabs: **Dump**, **Next** and **Status**. On a wide screen everything is on one page.
+
+Themes, scanlines and sound are in the top bar, or under **Status** on a phone.
 
 ## Run locally
 
