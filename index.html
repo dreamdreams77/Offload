@@ -278,6 +278,8 @@ input[type=range]::-moz-range-thumb {
 .dip[aria-checked=true] { color: var(--ink); }
 .dip[aria-checked=true]::after { background: linear-gradient(var(--led), var(--led)) 13px 2px / 9px 8px no-repeat; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#zone { grid-template-columns: 1fr 1fr; margin: 0 0 24px; }
+a.key { color: var(--ink); text-decoration: none; }
 .deck .msg { min-height: 18px; margin-top: 12px; }
 
 /* ---------- trend ---------- */
@@ -415,6 +417,7 @@ dialog .in { padding: 32px 28px 28px; }
       <h2 class="title" id="deckH">Telemetry</h2>
       <div id="gauges"></div>
       <div class="dips" id="dips" role="group" aria-label="Status switches"></div>
+      <div class="pair" id="zone" hidden></div>
       <div class="pair">
         <button class="key" id="log">[ LOG SNAPSHOT ]</button>
         <button class="key" id="ascii">[ COPY ASCII CARD ]</button>
@@ -501,7 +504,9 @@ const GAUGES = [
   { id: 'pwr', name: 'PWR', sub: 'energy reserve', min: 5, def: 75, invert: true, ends: ['100% CHARGED', '5% CRITICAL'],
     words: ['CHARGED', 'STABLE', 'DRAINING', 'LOW POWER', 'CRITICAL'] }
 ];
-const FLAGS = ['NEED SILENCE', 'CONTEXT-SWITCHED', 'LOW BANDWIDTH', 'DEEP FLOW', 'NEED BACKUP', 'FORGOT TO EAT'];
+const FLAGS = ['NEED SILENCE', 'CONTEXT-SWITCHED', 'LOW BANDWIDTH', 'DEEP FLOW', 'NEED BACKUP', 'ZONING OUT'];
+// Shown under the switches while ZONING OUT is on.
+const ZONE_LINKS = [['YOUTUBE', 'https://www.youtube.com/'], ['REDDIT', 'https://www.reddit.com/']];
 
 const strain = (g, v) => (g.invert ? 100 - v : v);
 const isHot = (g, v) => strain(g, v) >= 60;
@@ -839,6 +844,14 @@ for (const f of FLAGS) {
   $('dips').append(b);
 }
 
+for (const [name, url] of ZONE_LINKS) {
+  const a = document.createElement('a');
+  a.className = 'key';
+  a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  a.textContent = `[ ${name} ]`;
+  $('zone').append(a);
+}
+
 $('log').onclick = () => {
   if (!commit(s => s.snapshots.push({ at: now(), ...structuredClone(s.deck) }))) return writeFailed($('deckMsg'));
   flash($('deckMsg'), '[SNAPSHOT LOGGED]');
@@ -1013,6 +1026,7 @@ function render() {
     box.querySelector('output').textContent = text;
   }
   [...$('dips').children].forEach((b, n) => b.setAttribute('aria-checked', S.deck.flags.includes(FLAGS[n])));
+  $('zone').hidden = !S.deck.flags.includes('ZONING OUT');
   const n = openItems().length, open = !$('raw').hidden;
   $('rawBtn').textContent = `[ ${open ? 'CLOSE' : 'INSPECT'} BUFFER (${n}) ]`;
   $('rawBtn').setAttribute('aria-expanded', open);
