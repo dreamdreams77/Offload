@@ -529,7 +529,7 @@ const GAUGES = [
 ];
 const FLAGS = ['NEED SILENCE', 'CONTEXT-SWITCHED', 'LOW BANDWIDTH', 'DEEP FLOW', 'NEED BACKUP', 'ZONING OUT'];
 // Shown under the switches while ZONING OUT is on.
-const ZONE_LINKS = [['YOUTUBE', 'https://www.youtube.com/'], ['REDDIT', 'https://www.reddit.com/']];
+const ZONE_LINKS = [['YOUTUBE', 'https://www.youtube.com/@recipetineats'], ['REDDIT', 'https://www.reddit.com/']];
 
 const strain = (g, v) => (g.invert ? 100 - v : v);
 const isHot = (g, v) => strain(g, v) >= 60;
